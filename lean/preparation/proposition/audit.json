@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree two is included. If natural numbers include zero, the original factor lists and denominators require a positive degree.",
+      "clause": "algebra-and-degree",
+      "conclusion": "The two order inequalities are required for all qualifying choices in that scope.",
+      "definitions": "CStarAlgebra supplies a unital complex C*-algebra. PartialOrder and StarOrderedRing express the compatible positive order.",
+      "dependencies": "Mathlib.Analysis.Matrix.Order supplies the algebra and matrix order instances.",
+      "hypotheses": "The paper states C*-algebra and uses positive polynomial degrees other than one. The manuscript specifies the unital complex formal scope.",
+      "nonvacuity": "The complex numbers and the algebra of two-by-two complex matrices are in the formal domain.",
+      "quantifiers": "The target quantifies over each algebra in Type 0 and each natural degree at least two.",
+      "scope_and_credit": "Krishna posed the C*-algebraic extension in §2. A counterexample in the stated subclass also refutes the paper's universal claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d = 2 it is the sum of two single factors, giving twice z minus the sum of the two a values.",
+      "clause": "ordered-derivative",
+      "conclusion": "This sum is the paper's P'(z) from the paragraph before Conjecture 2.1.",
+      "definitions": "List.ofFn enumerates factors by their indices and eraseIdx removes the indexed factor. List.prod uses the remaining order.",
+      "dependencies": "Fin indexing and ordered list products implement the deletion formula.",
+      "hypotheses": "All displayed factors lie in A. The source uses the given factor order throughout.",
+      "nonvacuity": "The formula is defined for every z, including the whole matrix algebra in the cubic witness.",
+      "quantifiers": "For each ordered d-tuple a and each z in A, sum one product for every index j.",
+      "scope_and_credit": "The ordered derivative is defined by Krishna on p. 2 and is used by all three conjectures in §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With d = 2 there is one b factor, corresponding to the average of the two a values.",
+      "clause": "whole-algebra-factorization",
+      "conclusion": "The factorization hypothesis implies the pair of inequalities.",
+      "definitions": "The right side is the ordered product for b, scaled by d through repeated addition.",
+      "dependencies": "The ordered derivative and the natural scalar action account for all terms of the identity.",
+      "hypotheses": "The identity is imposed on the whole algebra with the same b tuple throughout.",
+      "nonvacuity": "The fixed cubic in M₂(ℂ) satisfies the factorization for an arbitrary matrix z.",
+      "quantifiers": "The tuples a and b are fixed before the quantification over every z in A.",
+      "scope_and_credit": "This is the hypothesis in Krishna's Conjecture 2.1, p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 2 the second coefficient is zero and the bound is an equality.",
+      "clause": "first-order-inequality",
+      "conclusion": "The sum of b_k b_k* is bounded in the positive order by SS*/d² plus (d−2)/d times the sum of a_j a_j*.",
+      "definitions": "S sums the a tuple. The first products place the involution on the right. The complex scalar actions use the real coefficients 1/d² and (d−2)/d.",
+      "dependencies": "The first bound uses the algebra star, multiplication, finite sums, scalar actions and positive order.",
+      "hypotheses": "The algebra, degree and whole-algebra factorization are the shared hypotheses.",
+      "nonvacuity": "At d = 3 the cubic matrix witness gives a negative first diagonal entry in right side minus left side.",
+      "quantifiers": "The first bound holds for all ordered tuples satisfying the common factorization hypothesis if the conjecture holds.",
+      "scope_and_credit": "First inequality of Conjecture 2.1 on p. 2. Krishna proves equality in degree two in Theorem 2.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = 2 the second coefficient vanishes and this bound is also an equality.",
+      "clause": "second-order-inequality",
+      "conclusion": "The sum of b_k* b_k is bounded in the positive order by S*S/d² plus (d−2)/d times the sum of a_j* a_j.",
+      "definitions": "Each product puts the involution on the left and uses the same real coefficients as the first bound.",
+      "dependencies": "The same star, scalar actions and positive order are used as in the first bound.",
+      "hypotheses": "The same whole-algebra factorization and degree hypothesis apply.",
+      "nonvacuity": "Reversing and taking adjoints of the two tuples preserves factorization and interchanges the two universal bounds.",
+      "quantifiers": "The second bound uses all the same quantified data and is conjoined with the first.",
+      "scope_and_credit": "Second inequality of Conjecture 2.1 on p. 3. Krishna's Theorem 2.2 covers this bound in degree two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "228728b379912d19ccd999ecb2007912388e02f7ffd6ef27b6e0f121df9e651a",
+  "repository": "lean4human/L4H-20261208-101644-2486-KrishnaCStarAlgebraicSchoenbergConjecture",
+  "reviewer_operation": "site-review-VoYl2SVsC9gL04zsI10TqbfbqSKq3ReDK126lH0Bt7o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen target retains each hypothesis and both bounds in the displayed formal scope. The source derivative deletes one factor with the others in their given order, and the same b tuple is used for every z. The target imposes no vanishing condition on the sum of a. Its two conclusions preserve the coefficients, side of the involution and order direction. The unital Type 0 scope is stated in the frozen manuscript and contains the matrix counterexample to the original universal conjecture. Theorem 2.2 is the degree-two case. Conjectures 2.3 and 2.4 and the separately cited Sendov conjecture have distinct statements.",
+  "source_digest": "f864c349fc03c6b92edf62de265462d3394858d5c26df5e0048e6f522ee2cb0d",
+  "target_id": "proposition"
+}

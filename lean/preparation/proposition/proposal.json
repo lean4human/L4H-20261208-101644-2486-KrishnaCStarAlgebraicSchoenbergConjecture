@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a unital complex $C^*$-algebra and let $d\\ge 2$ be an integer.",
+      "id": "algebra-and-degree",
+      "lean_fragment": "∀ (A : Type) [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] (d : ℕ),\n    2 ≤ d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The hat means that the factor is omitted.",
+      "id": "ordered-derivative",
+      "lean_fragment": "∑ j : Fin d, ((List.ofFn fun i => z - a i).eraseIdx j).prod",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $b_1,\\ldots,b_{d-1}\\in A$ satisfy the following identity for every $z\\in A$.",
+      "id": "whole-algebra-factorization",
+      "lean_fragment": "∀ (a : Fin d → A) (b : Fin (d - 1) → A),\n    (∀ z : A,\n      (∑ j : Fin d, ((List.ofFn fun i => z - a i).eraseIdx j).prod) =\n        d • (List.ofFn fun k => z - b k).prod) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{k=1}^{d-1} b_k b_k^* \\le \\frac{1}{d^2} SS^*",
+      "id": "first-order-inequality",
+      "lean_fragment": "((∑ k, b k * star (b k)) ≤\n      (1 / (d : ℂ) ^ 2) • ((∑ j, a j) * star (∑ j, a j)) +\n        (((d : ℂ) - 2) / d) • (∑ j, a j * star (a j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{k=1}^{d-1} b_k^* b_k \\le \\frac{1}{d^2} S^*S",
+      "id": "second-order-inequality",
+      "lean_fragment": "((∑ k, star (b k) * b k) ≤\n      (1 / (d : ℂ) ^ 2) • (star (∑ j, a j) * (∑ j, a j)) +\n        (((d : ℂ) - 2) / d) • (∑ j, star (a j) * a j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f382fc8df479af774c3c96f899931452b3e008d8",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for both quadratic order bounds whenever the ordered derivative factors on the entire algebra. Reversing both ordered tuples and taking adjoints interchanges the two universal bounds.",
+      "credit": "K. Mahesh Krishna posed Conjecture 2.1 in arXiv:2206.06653v1 in 2022 and proved equality for degree two in Theorem 2.2. TrureTuring's CStarSchoenberg.result at 319003fd4fb142c40fd66dcc33ac1295944461b1 refutes the universal conjecture with a cubic in M₂(ℂ).",
+      "motivation": "Krishna extends the scalar Schoenberg bound on critical points to the positive order of a C*-algebra using an ordered derivative.",
+      "statement": "Let $A$ be a unital complex $C^*$-algebra and let $d\\ge 2$ be an integer. For $a_1,\\ldots,a_d\\in A$, set\n\n$$\nP(z)=(z-a_1)\\cdots(z-a_d),\\qquad\nP'(z)=\\sum_{j=1}^{d}(z-a_1)\\cdots\\widehat{(z-a_j)}\\cdots(z-a_d).\n$$\n\nThe hat means that the factor is omitted. Suppose $b_1,\\ldots,b_{d-1}\\in A$ satisfy the following identity for every $z\\in A$.\n\n$$\nP'(z)=d(z-b_1)\\cdots(z-b_{d-1}).\n$$\n\nMust both inequalities hold in the $C^*$-order?\n\n$$\n\\sum_{k=1}^{d-1} b_k b_k^* \\le \\frac{1}{d^2} SS^*\n    + \\frac{d-2}{d}\\sum_{j=1}^{d} a_j a_j^*,\n\\qquad S=\\sum_{j=1}^{d}a_j,\n$$\n\n$$\n\\sum_{k=1}^{d-1} b_k^* b_k \\le \\frac{1}{d^2} S^*S\n    + \\frac{d-2}{d}\\sum_{j=1}^{d} a_j^* a_j.\n$$",
+      "title": "Krishna’s C*-algebraic Schoenberg Conjecture (Conjecture 2.1)"
+    },
+    "zh": {
+      "contribution": "题目问有序导数在整个代数上分解时，两条二阶不等式是否同时成立。分别将两组因子逆序并取伴随，可交换两条全称不等式。",
+      "credit": "K. Mahesh Krishna 于 2022 年在 arXiv:2206.06653v1 提出猜想 2.1，并在定理 2.2 证明二次情形两式均取等号。TrureTuring 在固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 的 CStarSchoenberg.result 通过 M₂(ℂ) 上的三次反例否证全称猜想。",
+      "motivation": "Krishna 用有序导数将标量 Schoenberg 的临界点估计推广到 C*-代数的正序。",
+      "statement": "设 $A$ 为有单位元的复 $C^*$-代数，$d\\ge 2$ 为整数。对 $a_1,\\ldots,a_d\\in A$，定义\n\n$$\nP(z)=(z-a_1)\\cdots(z-a_d),\\qquad\nP'(z)=\\sum_{j=1}^{d}(z-a_1)\\cdots\\widehat{(z-a_j)}\\cdots(z-a_d).\n$$\n\n帽号表示删去该因子。设 $b_1,\\ldots,b_{d-1}\\in A$，且下列恒等式对每个 $z\\in A$ 都成立。\n\n$$\nP'(z)=d(z-b_1)\\cdots(z-b_{d-1}).\n$$\n\n在 $C^*$ 序下，以下两个不等式是否总是同时成立？\n\n$$\n\\sum_{k=1}^{d-1} b_k b_k^* \\le \\frac{1}{d^2} SS^*\n    + \\frac{d-2}{d}\\sum_{j=1}^{d} a_j a_j^*,\n\\qquad S=\\sum_{j=1}^{d}a_j,\n$$\n\n$$\n\\sum_{k=1}^{d-1} b_k^* b_k \\le \\frac{1}{d^2} S^*S\n    + \\frac{d-2}{d}\\sum_{j=1}^{d} a_j^* a_j\n$$",
+      "title": "Krishna 的 C*-代数 Schoenberg 猜想（猜想 2.1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-101644-2486-KrishnaCStarAlgebraicSchoenbergConjecture",
+  "review_scope": {
+    "boundary_cases": "The source's degree-two case occurs in the target and gives equality on both sides of the conjunction. The two ordered products and their coefficients are defined for d ≥ 2.",
+    "correspondence": {
+      "conclusion": "Both C*-order bounds hold with the respective star placement and the coefficients 1/d² and (d−2)/d.",
+      "correspondence": "Fin indices preserve the tuple order, eraseIdx removes one factor, and the implication from the whole-algebra identity ends in the conjunction of the two printed bounds.",
+      "definitions": "The ordered derivative sums the displayed products after deleting one factor at a time. S is the sum of the given a values. The star denotes the C*-involution and the order is the positive order.",
+      "hypotheses": "A unital complex C*-algebra in Type 0 with the compatible order, natural degree at least two and fixed ordered tuples satisfying the factorization identity for every z in the algebra.",
+      "reviewer": "site-review-VoYl2SVsC9gL04zsI10TqbfbqSKq3ReDK126lH0Bt7o",
+      "scope": "The three boundaries are d ≥ 2, a unital algebra and Lean's Type 0. They are explicit in the frozen manuscript. The matrix witness in this domain settles the source conjecture by refutation. Conjectures 2.3 and 2.4 use fourth-order bounds and have separate targets.",
+      "source_statement": "K. Mahesh Krishna, arXiv:2206.06653v1, §2, printed pp. 2–3, Conjecture 2.1 and the preceding ordered derivative definition."
+    },
+    "dependencies": "The primary evidence is the paper's §2 and Theorem 2.2. The target imports Mathlib.Analysis.Matrix.Order and represents ordered factors by Fin-indexed lists.",
+    "domains": "A is a unital complex C*-algebra in Type 0 with compatible star order. The tuples consist of d and d−1 elements of A. The variable z ranges over A.",
+    "nonvacuity": "In M₂(ℂ) the fixed TrureTuring cubic witness satisfies the whole-algebra factorization and violates the first inequality. The factorization hypothesis therefore admits the witness.",
+    "preparer": "site-publication-f382fc8df479af774c3c96f899931452b3e008d8",
+    "reviewer": "site-review-VoYl2SVsC9gL04zsI10TqbfbqSKq3ReDK126lH0Bt7o",
+    "source_sha256": "f864c349fc03c6b92edf62de265462d3394858d5c26df5e0048e6f522ee2cb0d",
+    "target_digest": "8af0f95d1786e32ca66847e6c72d49c55db084f93b048f9c54ea043e6ce09c92"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "K. Mahesh Krishna"
+    ],
+    "locator": "arXiv:2206.06653v1, §2, pp. 2–3, Conjecture 2.1 and the definition of the ordered derivative immediately before it.",
+    "path": "README.md",
+    "prior_credit": "Krishna posed the operator-algebraic extension of the scalar Schoenberg conjecture and proved the degree-two case in Theorem 2.2. TrureTuring’s fixed CStarSchoenberg.result gives a cubic counterexample in the first inequality.",
+    "revision": "f382fc8df479af774c3c96f899931452b3e008d8",
+    "sha256": "f864c349fc03c6b92edf62de265462d3394858d5c26df5e0048e6f522ee2cb0d"
+  },
+  "source_digest": "f864c349fc03c6b92edf62de265462d3394858d5c26df5e0048e6f522ee2cb0d",
+  "sources": {
+    "README.md": {
+      "sha256": "f864c349fc03c6b92edf62de265462d3394858d5c26df5e0048e6f522ee2cb0d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type) [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] (d : ℕ),\n    2 ≤ d → ∀ (a : Fin d → A) (b : Fin (d - 1) → A),\n    (∀ z : A,\n      (∑ j : Fin d, ((List.ofFn fun i => z - a i).eraseIdx j).prod) =\n        d • (List.ofFn fun k => z - b k).prod) →\n    ((∑ k, b k * star (b k)) ≤\n      (1 / (d : ℂ) ^ 2) • ((∑ j, a j) * star (∑ j, a j)) +\n        (((d : ℂ) - 2) / d) • (∑ j, a j * star (a j))) ∧\n    ((∑ k, star (b k) * b k) ≤\n      (1 / (d : ℂ) ^ 2) • (star (∑ j, a j) * (∑ j, a j)) +\n        (((d : ℂ) - 2) / d) • (∑ j, star (a j) * a j))\n",
+    "state": "preparing",
+    "target_digest": "8af0f95d1786e32ca66847e6c72d49c55db084f93b048f9c54ea043e6ce09c92"
+  },
+  "target_id": "proposition"
+}

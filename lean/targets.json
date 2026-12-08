@@ -24,6 +24,30 @@
           "value": "本题检验标量 Schoenberg 临界点估计能否推广到非交换代数的正序。这一推广要求有序导数在整个代数上分解。将两组因子分别逆序并取伴随后，两条不等式的全称断言等价。"
         }
       },
+      "review": {
+        "boundary_cases": "The source's degree-two case occurs in the target and gives equality on both sides of the conjunction. The two ordered products and their coefficients are defined for d ≥ 2.",
+        "correspondence": {
+          "conclusion": "Both C*-order bounds hold with the respective star placement and the coefficients 1/d² and (d−2)/d.",
+          "correspondence": "Fin indices preserve the tuple order, eraseIdx removes one factor, and the implication from the whole-algebra identity ends in the conjunction of the two printed bounds.",
+          "definitions": "The ordered derivative sums the displayed products after deleting one factor at a time. S is the sum of the given a values. The star denotes the C*-involution and the order is the positive order.",
+          "hypotheses": "A unital complex C*-algebra in Type 0 with the compatible order, natural degree at least two and fixed ordered tuples satisfying the factorization identity for every z in the algebra.",
+          "reviewer": "site-review-VoYl2SVsC9gL04zsI10TqbfbqSKq3ReDK126lH0Bt7o",
+          "scope": "The three boundaries are d ≥ 2, a unital algebra and Lean's Type 0. They are explicit in the frozen manuscript. The matrix witness in this domain settles the source conjecture by refutation. Conjectures 2.3 and 2.4 use fourth-order bounds and have separate targets.",
+          "source_statement": "K. Mahesh Krishna, arXiv:2206.06653v1, §2, printed pp. 2–3, Conjecture 2.1 and the preceding ordered derivative definition."
+        },
+        "dependencies": "The primary evidence is the paper's §2 and Theorem 2.2. The target imports Mathlib.Analysis.Matrix.Order and represents ordered factors by Fin-indexed lists.",
+        "domains": "A is a unital complex C*-algebra in Type 0 with compatible star order. The tuples consist of d and d−1 elements of A. The variable z ranges over A.",
+        "evidence": {
+          "audit_sha256": "94238feef4c8bd93008d8e467eb6cc0d162764839ee6e59aee7616b03182f58d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "228728b379912d19ccd999ecb2007912388e02f7ffd6ef27b6e0f121df9e651a"
+        },
+        "nonvacuity": "In M₂(ℂ) the fixed TrureTuring cubic witness satisfies the whole-algebra factorization and violates the first inequality. The factorization hypothesis therefore admits the witness.",
+        "preparer": "site-publication-f382fc8df479af774c3c96f899931452b3e008d8",
+        "reviewer": "site-review-VoYl2SVsC9gL04zsI10TqbfbqSKq3ReDK126lH0Bt7o",
+        "source_sha256": "f864c349fc03c6b92edf62de265462d3394858d5c26df5e0048e6f522ee2cb0d",
+        "target_digest": "8af0f95d1786e32ca66847e6c72d49c55db084f93b048f9c54ea043e6ce09c92"
+      },
       "source": {
         "authors": [
           "K. Mahesh Krishna"
@@ -34,7 +58,7 @@
         "revision": "f382fc8df479af774c3c96f899931452b3e008d8",
         "sha256": "f864c349fc03c6b92edf62de265462d3394858d5c26df5e0048e6f522ee2cb0d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8af0f95d1786e32ca66847e6c72d49c55db084f93b048f9c54ea043e6ce09c92"
     }
   }
